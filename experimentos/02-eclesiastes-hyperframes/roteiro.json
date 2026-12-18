@@ -1,0 +1,7 @@
+{"voz": "pm_alex", "velocidade": 0.82, "respiro_inicial": 1.6, "respiro_final": 3.0,
+ "frases": [
+  {"id": "a", "texto": "Tudo tem o seu tempo determinado,", "pausa_depois": 0.5},
+  {"id": "b", "texto": "e há tempo para todo propósito debaixo do céu.", "pausa_depois": 1.4},
+  {"id": "c", "texto": "Há tempo de nascer, e tempo de morrer;", "pausa_depois": 0.6},
+  {"id": "d", "texto": "tempo de plantar, e tempo de arrancar o que se plantou.", "pausa_depois": 0.0}
+ ]}

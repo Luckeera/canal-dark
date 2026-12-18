@@ -1,0 +1,6 @@
+node_modules/
+lib/
+renders/
+venv/
+.hyperframes/
+__pycache__/

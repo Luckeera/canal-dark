@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<script src="lib/gsap.min.js"></script>
+<style>
+  :root { --ink: #f1ead9; --acento: #d9a441; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #c { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .verso { position: absolute; left: 100px; width: 880px; text-align: center;
+           font-family: "EB Garamond", serif; font-style: italic; font-size: 66px; line-height: 1.22;
+           color: var(--ink); text-shadow: 0 0 18px #000, 0 2px 4px #000; }
+  .verso span { display: inline-block; white-space: pre; }
+  #credito { position: absolute; top: 210px; width: 1080px; text-align: center;
+             font-family: "EB Garamond", serif; font-size: 36px; letter-spacing: 0.08em; color: var(--acento); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="__DUR__" data-width="1080" data-height="1920">
+  <canvas id="c" width="1080" height="1920"></canvas>
+  __VERSOS__
+  <div id="credito">__CREDITO__</div>
+  <audio id="narracao" src="narracao.wav" data-start="0" data-track-index="1"></audio>
+</div>
+<script>
+const T = __TEMPOS__;               // gerado por gerar_cena.py a partir de tempos.json
+const DUR = T.duracao, ACENTO = '#d9a441';
+const W = 1080, H = 1920, g = document.getElementById('c').getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x * x * (3 - 2 * x);
+const rnd = (s => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);
+const R = rnd(7);
+const ESTRELAS = Array.from({ length: 90 }, () => ({ x: R() * W, y: R() * H * 0.62, r: R() * 1.8 + 0.4, f: R() * 6.28 }));
+const GRAO = Array.from({ length: 700 }, () => ({ x: R() * W, y: R() * H, a: R() * 0.06 }));
+
+function motivo(t) {               // mesmo motivo da animador-9x16: o sol desce, anéis = tempo
+  const p = clamp(t / DUR), hor = H * 0.62;
+  ESTRELAS.forEach(s => { g.globalAlpha = clamp(0.15 + 0.5 * p) * (0.6 + 0.4 * Math.sin(t * 0.9 + s.f)); g.fillStyle = '#fff';
+    g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill(); });
+  g.globalAlpha = 1;
+  const sy = H * 0.34 + ease(p) * (hor - H * 0.34 + 80), sr = 150 - 30 * p;
+  const halo = g.createRadialGradient(W / 2, sy, sr * 0.2, W / 2, sy, sr * 3.2);
+  halo.addColorStop(0, ACENTO + 'aa'); halo.addColorStop(1, ACENTO + '00');
+  g.fillStyle = halo; g.fillRect(0, 0, W, H);
+  g.fillStyle = ACENTO; g.beginPath(); g.arc(W / 2, sy, sr, 0, 6.283); g.fill();
+  g.fillStyle = '#050508'; g.fillRect(0, hor, W, H - hor);
+  g.strokeStyle = ACENTO + '66'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, hor); g.lineTo(W, hor); g.stroke();
+  for (let i = 0; i < 3; i++) {
+    const q = (t * 0.12 + i / 3) % 1; g.globalAlpha = (1 - q) * 0.25; g.strokeStyle = ACENTO; g.lineWidth = 2;
+    g.beginPath(); g.arc(W / 2, sy, sr + q * 520, 0, 6.283); g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+function renderAt(t) {
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#07070b'); bg.addColorStop(1, '#14121c');
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  motivo(t);
+  g.fillStyle = '#fff'; GRAO.forEach(s => { g.globalAlpha = s.a * (0.5 + 0.5 * Math.sin(t * 7 + s.x)); g.fillRect(s.x, s.y, 2, 2); }); g.globalAlpha = 1;
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75); v.addColorStop(0, '#0000'); v.addColorStop(1, '#000b');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+  const f = ease(clamp(t / 1)) * (1 - ease(clamp((t - (DUR - 1)) / 1)));
+  g.fillStyle = `rgba(0,0,0,${1 - f})`; g.fillRect(0, 0, W, H);
+}
+window.addEventListener('hf-seek', e => renderAt(e.detail.time));
+renderAt(0);
+
+// Legenda: cada palavra acende quando é dita (tempo vindo do áudio), o verso some junto no fim do par.
+const tl = gsap.timeline({ paused: true });
+document.querySelectorAll('.verso').forEach(el => {
+  const sai = parseFloat(el.dataset.sai);
+  el.querySelectorAll('span').forEach(sp => {
+    tl.fromTo(sp, { opacity: 0, y: 14, filter: 'blur(6px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.55, ease: 'sine.out' }, parseFloat(sp.dataset.t));
+  });
+  tl.to(el, { opacity: 0, duration: 0.7, ease: 'sine.in' }, sai);
+});
+tl.fromTo('#credito', { opacity: 0 }, { opacity: 0.85, duration: 1, ease: 'sine.inOut' }, DUR - 4.2);
+tl.to('#credito', { opacity: 0, duration: 0.9 }, DUR - 1);
+window.__timelines['main'] = tl;
+tl.seek(0);
+</script>
+</body>
+</html>

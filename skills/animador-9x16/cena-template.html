@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1080,height=1920">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block;width:1080px;height:1920px}</style>
+</head><body><canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ===== CONFIG DA CENA (editar por vídeo) =====
+const CENA = {
+  duracao: 18,                       // segundos; com áudio real, usar a duração do áudio
+  fundo: ['#07070b', '#14121c'],     // degradê topo → base
+  acento: '#d9a441',                 // 1 cor de acento
+  fonte: '"Liberation Serif", "Noto Serif", Georgia, serif',
+  creditos: 'Eclesiastes 3:1–2',     // autor/obra/versículo: sempre
+  // linhas: aparecem em [t0,t1]; texto entra DEPOIS de a imagem estar em cena (regra do Edit Labs)
+  linhas: [
+    { t0: 1.5,  t1: 8.0,  texto: 'Tudo tem o seu tempo determinado,' },
+    { t0: 4.0,  t1: 8.0,  texto: 'e há tempo para todo propósito debaixo do céu.', y: 1 },
+    { t0: 9.5,  t1: 15.5, texto: 'Há tempo de nascer, e tempo de morrer;' },
+    { t0: 12.0, t1: 15.5, texto: 'tempo de plantar, e tempo de arrancar o que se plantou.', y: 1 },
+  ],
+};
+// ===== FIM DA CONFIG =====
+
+window.DURATION = CENA.duracao;
+const W = 1080, H = 1920, cv = document.getElementById('c'), g = cv.getContext('2d');
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => x * x * (3 - 2 * x);
+const rnd = (s => () => (s = (s * 1664525 + 1013904223) >>> 0) / 4294967296);   // semente fixa = quadro determinístico
+const R = rnd(7); const ESTRELAS = Array.from({ length: 90 }, () => ({ x: R() * W, y: R() * H * 0.62, r: R() * 1.8 + 0.4, f: R() * 6.28 }));
+const GRAO = Array.from({ length: 700 }, () => ({ x: R() * W, y: R() * H, a: R() * 0.06 }));
+
+// ===== MOTIVO VISUAL (trocar por vídeo): sol que desce até o horizonte e o tempo que passa =====
+function motivo(t) {
+  const p = clamp(t / CENA.duracao), hor = H * 0.62;
+  ESTRELAS.forEach(s => { g.globalAlpha = clamp(0.15 + 0.5 * p) * (0.6 + 0.4 * Math.sin(t * 0.9 + s.f)); g.fillStyle = '#fff';
+    g.beginPath(); g.arc(s.x, s.y, s.r, 0, 6.283); g.fill(); });
+  g.globalAlpha = 1;
+  const sy = H * 0.34 + ease(p) * (hor - H * 0.34 + 80), sr = 150 - 30 * p;       // 1 elemento dominante
+  const halo = g.createRadialGradient(W / 2, sy, sr * 0.2, W / 2, sy, sr * 3.2);
+  halo.addColorStop(0, CENA.acento + 'aa'); halo.addColorStop(1, CENA.acento + '00');
+  g.fillStyle = halo; g.fillRect(0, 0, W, H);
+  g.fillStyle = CENA.acento; g.beginPath(); g.arc(W / 2, sy, sr, 0, 6.283); g.fill();
+  g.fillStyle = '#050508'; g.fillRect(0, hor, W, H - hor);                          // terra cobre o sol
+  g.strokeStyle = CENA.acento + '66'; g.lineWidth = 2; g.beginPath(); g.moveTo(0, hor); g.lineTo(W, hor); g.stroke();
+  for (let i = 0; i < 3; i++) {                                                     // anéis lentos = tempo
+    const q = (t * 0.12 + i / 3) % 1; g.globalAlpha = (1 - q) * 0.25; g.strokeStyle = CENA.acento; g.lineWidth = 2;
+    g.beginPath(); g.arc(W / 2, sy, sr + q * 520, 0, 6.283); g.stroke();
+  }
+  g.globalAlpha = 1;
+}
+
+function quebra(txt, max) {                       // quebra de linha por largura
+  const w = txt.split(' '), L = []; let cur = '';
+  w.forEach(p => { const x = cur ? cur + ' ' + p : p; if (g.measureText(x).width > max && cur) { L.push(cur); cur = p; } else cur = x; });
+  return L.concat(cur);
+}
+function texto(t) {
+  g.textAlign = 'center'; g.textBaseline = 'middle'; g.font = `italic 64px ${CENA.fonte}`;
+  CENA.linhas.forEach(l => {
+    const a = ease(clamp((t - l.t0) / 0.9)) * (1 - ease(clamp((t - (l.t1 - 0.7)) / 0.7)));
+    if (a <= 0) return;
+    const y0 = H * 0.74 + (l.y || 0) * 190 + (1 - a) * 18, ls = quebra(l.texto, 880);        // zona segura: y 70–85%
+    g.globalAlpha = a; g.fillStyle = '#000'; g.shadowColor = '#000'; g.shadowBlur = 14;
+    ls.forEach((s, i) => g.fillText(s, W / 2, y0 + i * 78)); g.shadowBlur = 0; g.fillStyle = '#f1ead9';
+    ls.forEach((s, i) => g.fillText(s, W / 2, y0 + i * 78)); g.globalAlpha = 1;
+  });
+  const ac = ease(clamp((t - (CENA.duracao - 3)) / 1));                                    // crédito nos últimos 3 s
+  g.globalAlpha = ac * 0.85; g.fillStyle = CENA.acento; g.font = `32px ${CENA.fonte}`; g.fillText(CENA.creditos, W / 2, H * 0.12); g.globalAlpha = 1;
+}
+
+window.renderFrame = t => {
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, CENA.fundo[0]); bg.addColorStop(1, CENA.fundo[1]);
+  g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  motivo(t); texto(t);
+  g.fillStyle = '#fff'; GRAO.forEach(s => { g.globalAlpha = s.a * (0.5 + 0.5 * Math.sin(t * 7 + s.x)); g.fillRect(s.x, s.y, 2, 2); }); g.globalAlpha = 1;
+  const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, H * 0.75); v.addColorStop(0, '#0000'); v.addColorStop(1, '#000b');
+  g.fillStyle = v; g.fillRect(0, 0, W, H);                                                  // vinheta
+  const f = ease(clamp(t / 1)) * (1 - ease(clamp((t - (CENA.duracao - 1)) / 1)));            // fade in/out
+  g.fillStyle = `rgba(0,0,0,${1 - f})`; g.fillRect(0, 0, W, H);
+};
+window.renderFrame(0);
+</script></body></html>

@@ -1,0 +1,11 @@
+{
+  "name": "eclesiastes-hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node -e \"require('fs').mkdirSync('lib',{recursive:true});require('fs').copyFileSync('node_modules/gsap/dist/gsap.min.js','lib/gsap.min.js')\"",
+    "check": "npx --yes hyperframes@0.10.49 check",
+    "render": "npx --yes hyperframes@0.10.49 render --fps 30 -o renders/ecl3.mp4"
+  },
+  "dependencies": { "gsap": "^3.15.1" }
+}
