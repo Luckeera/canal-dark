@@ -56,8 +56,6 @@ No máximo 1 ou 2 marcas por parágrafo.
 ### `diffs.md`
 Guarda o estado da revisão: fatos já verificados (com fonte), decisões do autor, pendências e uma linha por rodada. Assim a IA não checa duas vezes o mesmo fato nem insiste em algo que o autor já recusou.
 
-> A skill publicada chama esse arquivo de `Revisao.md`. As pastas mais antigas usam `diffs.md`, e o nome ainda não foi unificado. O conteúdo é o mesmo.
-
 ## 2. As skills de roteiro
 Uma skill é uma pasta com um `SKILL.md`: um arquivo de texto com instruções que o Claude carrega quando o assunto aparece. São quatro, e o autor só precisa falar com a primeira.
 

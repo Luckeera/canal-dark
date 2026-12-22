@@ -45,15 +45,15 @@ Como orquestrador central, você identifica automaticamente a intenção do usu�
 ### 0. `revisar` (ciclo completo em uma ação, modo padrão)
 O autor escreve cru (parágrafos enormes, sem acento, com erros) e quer uma versão palatável, repetível sem parar. Qualquer texto colado sem pedido específico cai aqui. Pedido parcial ("só ritmo", "só fact-check") roda apenas aquela etapa, no mesmo ciclo.
 
-**Entrada:** texto colado ou caminho em `Roteiros/`. Memória da rodada em `Revisao.md` ao lado do roteiro (`Roteiros/<Nome>/Revisao.md`, ou `Roteiros/<Nome>.revisao.md` se o roteiro for arquivo solto). Texto colado sem arquivo: sem memória em disco, vale só a conversa; avise em uma linha.
+**Entrada:** texto colado ou caminho em `Roteiros/`. Memória da rodada em `diffs.md` ao lado do roteiro (`Roteiros/<Nome>/diffs.md`, ou `Roteiros/<Nome>.diffs.md` se o roteiro for arquivo solto). Texto colado sem arquivo: sem memória em disco, vale só a conversa; avise em uma linha.
 
 **Pipeline fixo, sem perguntar entre etapas:**
-1. **Ler** o texto e o `Revisao.md`, se existir. Se o vault for repositório git, rode `git diff HEAD -- <roteiro>` (e `git log --oneline -5 -- <roteiro>`) para ver o que o autor mudou desde o último commit; isso define o delta melhor que comparar de memória. Sem commit anterior ou sem git, siga sem isso. Não faça commit nem push: isso é do autor ou do plugin.
-2. **Delta:** só reverifica afirmações novas ou alteradas. O que já está `[CONFIRMADO]` no `Revisao.md` e continua no texto não é refeito.
+1. **Ler** o texto e o `diffs.md`, se existir. Se o vault for repositório git, rode `git diff HEAD -- <roteiro>` (e `git log --oneline -5 -- <roteiro>`) para ver o que o autor mudou desde o último commit; isso define o delta melhor que comparar de memória. Sem commit anterior ou sem git, siga sem isso. Não faça commit nem push: isso é do autor ou do plugin.
+2. **Delta:** só reverifica afirmações novas ou alteradas. O que já está `[CONFIRMADO]` no `diffs.md` e continua no texto não é refeito.
 3. **fact-check** do delta, com fonte primária. Fato sem fonte vira `[VERIFICAR: ...]`. Nunca invente nome, número, data ou citação.
 4. **ritmo:** quebrar períodos em frases faláveis com pausa de respiração, isolar perguntas retóricas, transformar enumerações em lista, corrigir acentuação e digitação.
 5. **humanizer**, respeitando a Voz do autor abaixo.
-6. **Entregar** (formato abaixo) e **atualizar** `Revisao.md`.
+6. **Entregar** (formato abaixo) e **atualizar** `diffs.md`.
 7. **Etiquetar:** garanta no frontmatter do roteiro, em `tags`, o tipo: `pop` se cita cultura pop (jogo, anime, filme, série), `code` se trata de programação, `pessoal` se é relato ou reflexão do autor. Pode ter mais de uma. Só acrescente; remova uma tag apenas se o autor pedir. Preserve as demais tags e o resto do frontmatter.
 8. **Alimentar a voz:** do texto **cru do autor** desta rodada (nunca do que a IA reescreveu), escolha até 2 trechos que mostrem marcas fortes da voz e que ainda não estejam em `Roteiros/Voz.md`. Acrescente-os literalmente (sem corrigir acento) em "Exemplos reais", com `[[link]]` para o roteiro. Passando de 8, troque o mais fraco ou repetido. Diga em uma linha o que adicionou. Sem commit: isso é do autor ou do plugin.
 
@@ -77,7 +77,7 @@ O autor escreve cru (parágrafos enormes, sem acento, com erros) e quer uma vers
 **O que mudou** (3 a 6 linhas)
 ```
 
-**`Revisao.md`** (curto, só estado, sem copiar o roteiro):
+**`diffs.md`** (curto, só estado, sem copiar o roteiro):
 ```markdown
 ## Fatos verificados
 | Trecho (poucas palavras) | Status | Fonte |
