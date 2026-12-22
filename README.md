@@ -2,7 +2,9 @@
 
 Laboratório para um canal de vídeos curtos verticais (Shorts, Reels, TikTok) **sem rosto**: um trecho de filosofia, poesia ou da Bíblia, lido em voz, com uma imagem animada que **interpreta** a ideia. Ritmo lento, contemplativo, nada de clickbait.
 
-Tudo aqui foi feito em um dia (18/12/2026), com o Claude como parceiro de pesquisa e de código, e documentado no Obsidian. Este repositório é a cópia pública dessas notas, das ferramentas e dos testes.
+> **Quer ver como um roteiro vira vídeo?** O guia [`docs/Do-roteiro-ao-video.md`](docs/Do-roteiro-ao-video.md) explica a organização do Obsidian, as skills de roteiro, a animação e os prompts, com um vídeo horizontal de 2min25 como exemplo.
+
+O laboratório de Shorts foi feito em um dia (18/12/2026) e o fluxo de roteiros entrou em 22/12/2026, com o Claude como parceiro de pesquisa e de código, e documentado no Obsidian. Este repositório é a cópia pública dessas notas, das ferramentas e dos testes.
 
 > Estado: **experimental**. Nada foi publicado ainda. Os textos usados nos testes não foram verificados contra uma edição de referência.
 
@@ -34,11 +36,12 @@ O dia a dia está em [`docs/diario/2026-12-18.md`](docs/diario/2026-12-18.md).
 |---|---|
 | `docs/` | conceito, fluxo de produção, pesquisa, diário (notas do Obsidian; os `[[links]]` apontam para outras notas) |
 | `skills/animador-9x16/` | skill do Claude para a etapa 4 + `sincronizar.py` |
-| `experimentos/` | um teste por pasta, com o MP4 resultante |
+| `skills/` (`roteiro-copiloto`, `pesquisa-obsidian`, `fact-check`, `humanizer`) | skills de escrita e revisão de roteiros |
+| `experimentos/` | um teste por pasta (o 03 vem sem o MP4) |
 | `prototipos/` | rascunhos de cena (ex.: Sísifo, abrir no navegador com `?t=12`) |
 
 ## Requisitos
-Node 22+, ffmpeg, Chrome ou Chromium, Python 3. O experimento 02 também usa `kokoro-onnx` e o CLI `hyperframes` (via `npx`).
+Node 22+, ffmpeg, Chrome ou Chromium, Python 3. Os experimentos 02 e 03 também usam `kokoro-onnx` e o CLI `hyperframes` (via `npx`).
 
 ## Créditos e licenças
 - Código e notas deste repositório: MIT (ver `LICENSE`).

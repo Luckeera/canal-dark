@@ -1,0 +1,13 @@
+{
+  "name": "especialista-ia-hyperframes",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "postinstall": "node -e \"const f=require('fs');f.mkdirSync('compositions',{recursive:true});f.mkdirSync('assets/sfx',{recursive:true});f.copyFileSync('node_modules/gsap/dist/gsap.min.js','assets/gsap.min.js');for(const n of ['click-soft','key-press','typing','pop','whoosh','impact-bass-1'])f.copyFileSync('node_modules/hyperframes/dist/skills/media-use/audio/assets/sfx/'+n+'.mp3','assets/sfx/'+n+'.mp3')\"",
+    "voz": ".venv/bin/python tools/narrar.py roteiro.md",
+    "montar": "python3 tools/cenas.py && python3 tools/montar.py",
+    "check": "hyperframes check",
+    "render": "hyperframes render --fps 30 -o renders/especialista-ia.mp4"
+  },
+  "dependencies": { "gsap": "^3.15.1", "hyperframes": "0.10.49" }
+}

@@ -1,0 +1,19 @@
+:root{--y:#FFD21F;--ink:#16150F;--w:#F5F6F8;--r:#D92B16;--b:#2347D9}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#FFD21F}
+.stage{position:absolute;inset:0;overflow:hidden;font-family:"Inter",sans-serif;color:var(--ink)}
+.abs{position:absolute}
+.disp{font-family:"Archivo Black",sans-serif;line-height:1;letter-spacing:-.02em}
+.mono{font-family:"Space Mono",monospace}
+.yel{background:var(--y)}.drk{background:var(--ink);color:var(--w)}.wht{background:var(--w)}
+/* crachá: tudo em em, o tamanho vem do font-size */
+.cracha{width:26em;height:36em;background:#fff;border-radius:1.4em;color:var(--ink);box-shadow:0 1.2em 2.4em rgba(22,21,15,.28);overflow:hidden}
+.cracha .furo{position:absolute;left:10em;top:1.3em;width:6em;height:1.2em;border-radius:.6em;background:var(--ink)}
+.cracha .foto{position:absolute;left:7em;top:4.6em;width:12em;height:13em;background:#D9DDE3;border-radius:.6em;overflow:hidden}
+.cracha .foto:before{content:"";position:absolute;left:3.6em;top:2.2em;width:4.8em;height:5.4em;border-radius:50%;background:var(--ink)}
+.cracha .foto:after{content:"";position:absolute;left:1.4em;top:8.4em;width:9.2em;height:8em;border-radius:4.6em 4.6em 0 0;background:var(--ink)}
+.cracha .cargo{position:absolute;left:1em;right:1em;top:19em;text-align:center}
+.cracha .cargo b{display:block;font:400 2.7em/1.05 "Archivo Black",sans-serif;letter-spacing:-.02em}
+.cracha .barras{position:absolute;left:3em;right:3em;bottom:2em;height:3.4em;background:repeating-linear-gradient(90deg,var(--ink) 0 .3em,#fff .3em .5em,var(--ink) .5em .6em,#fff .6em 1.1em,var(--ink) 1.1em 1.6em,#fff 1.6em 1.9em)}
+.janela{background:#0C0C09;color:#F5F6F8;border:2px solid #45443B;border-radius:18px;overflow:hidden;font-family:"Space Mono",monospace}
+.janela .barra{height:58px;background:#2A2922;font-size:28px;line-height:58px;padding-left:28px;color:#C9C8BE}

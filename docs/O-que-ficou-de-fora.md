@@ -10,6 +10,8 @@ Este repositório é a versão pública das notas do Obsidian. Algumas coisas us
 | **Código do plugin Edit Labs AI** | O repositório [paullabs/edit-labs-ai](https://github.com/paullabs/edit-labs-ai) não declara licença, então os direitos são todos reservados. Foi lido, nunca copiado nem instalado. | O resumo das ideias está em [`pesquisa/Edit-Labs-AI.md`](pesquisa/Edit-Labs-AI.md). |
 | **Modelos de voz e de fala** (Kokoro, Whisper) | São arquivos grandes (centenas de MB) e baixados na primeira execução. | O `npx hyperframes tts` baixa o Kokoro. O `npx hyperframes transcribe` baixa o Whisper. |
 | **Áudio gravado no CapCut** | Ainda não existe. O teste com voz real está pendente. | Quando existir, vai entrar como um novo experimento, sincronizado com `skills/animador-9x16/sincronizar.py`. |
+| **MP4, narração e efeitos sonoros do experimento 03** | O vídeo ainda não foi publicado. Os efeitos são do Pixabay, cuja licença não permite redistribuir os arquivos avulsos. | Dá para gerar com os comandos do [`LEIAME`](../experimentos/03-especialista-ia-hyperframes/LEIAME.md). |
+| **`Voz.md` original e os outros roteiros** | São textos pessoais ou ainda não gravados. | O formato do `Voz.md` está em [`Do-roteiro-ao-video.md`](Do-roteiro-ao-video.md). |
 | **Notas pessoais do vault** (Inbox, Projetos, Notas, modelos do Obsidian) | Não fazem parte do projeto do canal. | Nada. |
 
 ## Avisos que valem para o que está aqui

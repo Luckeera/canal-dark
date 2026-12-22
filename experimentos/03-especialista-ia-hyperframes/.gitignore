@@ -1,0 +1,9 @@
+.venv/
+.cache-voz/
+compositions/
+index.html
+assets/narracao.wav
+assets/tempos.js
+assets/gsap.min.js
+assets/sfx/
+package-lock.json
